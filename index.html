@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Web Educational Guide | Surface, Deep & Dark Web Explained</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #181825;
+            --bg-card-hover: #1e1e2e;
+            --accent: #c084fc;
+            --accent2: #7c3aed;
+            --accent3: #a78bfa;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --text-primary: #e2e8f0;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --border-light: #334155;
+            --glow: 0 0 30px rgba(168, 85, 247, 0.15);
+            --glow-strong: 0 0 50px rgba(168, 85, 247, 0.3);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.06;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.08;
+            }
+            90% {
+                opacity: 0.04;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            position: relative;
+        }
+
+        .logo-icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #c084fc 0%, #a78bfa 30%, #818cf8 60%, #c084fc 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            margin-bottom: 8px;
+        }
+
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .header .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+        }
+
+        .header .lang-badge {
+            display: inline-block;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin: 20px 0 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .warning-banner::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--danger);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            animation: shake 0.6s ease-in-out;
+            animation-delay: 1s;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+            25% {
+                transform: rotate(-8deg);
+            }
+            75% {
+                transform: rotate(8deg);
+            }
+        }
+
+        .warning-banner .warning-text h3 {
+            color: #fca5a5;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        .warning-banner .warning-text p {
+            color: #fecaca;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Section Cards */
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 28px;
+            margin-bottom: 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:hover {
+            border-color: var(--border-light);
+            box-shadow: var(--glow);
+            background: var(--bg-card-hover);
+        }
+
+        .section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--accent3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .section h2 .icon {
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 16px 0 8px;
+            color: #e2e8f0;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .section ul li {
+            padding: 7px 0 7px 26px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .section ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 4px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Iceberg Diagram */
+        .iceberg-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 24px 0;
+            gap: 4px;
+        }
+
+        .iceberg-layer {
+            padding: 14px 24px;
+            border-radius: var(--radius-xs);
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: default;
+            position: relative;
+        }
+
+        .iceberg-layer.surface {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            width: 70%;
+            z-index: 3;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+        .iceberg-layer.deep {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: #fff;
+            width: 55%;
+            z-index: 2;
+            opacity: 0.9;
+        }
+        .iceberg-layer.dark {
+            background: linear-gradient(135deg, #1e1b4b, #0f0d2e);
+            color: #c084fc;
+            width: 40%;
+            z-index: 1;
+            border: 2px dashed var(--accent);
+            box-shadow: var(--glow-strong);
+        }
+        .iceberg-layer .percent {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            display: block;
+            font-weight: 400;
+        }
+
+        .water-line {
+            width: 100%;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #60a5fa 0px, #60a5fa 8px, transparent 8px, transparent 16px);
+            border-radius: 2px;
+            margin: 4px 0;
+            position: relative;
+        }
+        .water-line::after {
+            content: '🌊 Water Line';
+            position: absolute;
+            right: 0;
+            top: -20px;
+            font-size: 0.75rem;
+            color: #60a5fa;
+            opacity: 0.8;
+        }
+
+        /* Code block */
+        .code-block {
+            background: #0d0d1a;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: #a78bfa;
+            overflow-x: auto;
+            margin: 12px 0;
+            letter-spacing: 0.02em;
+        }
+        .code-block .comment {
+            color: #6b7280;
+        }
+        .code-block .highlight {
+            color: #f59e0b;
+        }
+        .code-block .domain {
+            color: #10b981;
+        }
+
+        /* Steps */
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+        }
+        .step-list li {
+            counter-increment: step;
+            padding: 14px 16px 14px 56px;
+            position: relative;
+            margin-bottom: 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            transition: var(--transition);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .step-list li:hover {
+            border-color: var(--border-light);
+            background: var(--bg-card-hover);
+        }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background: var(--accent2);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            margin: 2px 4px;
+        }
+        .badge.edu {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .badge.warn {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .badge.info {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.9rem;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .comparison-table th {
+            background: var(--bg-secondary);
+            color: var(--accent3);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .comparison-table td {
+            color: var(--text-secondary);
+        }
+        .comparison-table tr:hover td {
+            background: rgba(168, 85, 247, 0.03);
+        }
+        .comparison-table .highlight-row {
+            background: rgba(168, 85, 247, 0.06);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .footer .creator {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+        .footer .creator-name {
+            background: linear-gradient(135deg, #c084fc, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px 14px;
+            }
+            .section {
+                padding: 18px 16px;
+            }
+            .iceberg-layer.surface {
+                width: 90%;
+            }
+            .iceberg-layer.deep {
+                width: 75%;
+            }
+            .iceberg-layer.dark {
+                width: 60%;
+            }
+            .comparison-table {
+                font-size: 0.78rem;
+            }
+            .comparison-table th,
+            .comparison-table td {
+                padding: 8px 10px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .step-list li {
+                padding-left: 48px;
+            }
+        }
+
+        /* Tooltip */
+        .tooltip-trigger {
+            border-bottom: 1px dotted var(--accent3);
+            cursor: help;
+            color: var(--accent3);
+        }
+
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            background: var(--accent2);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            z-index: 99;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .back-to-top:hover {
+            background: var(--accent);
+            transform: scale(1.08);
+            box-shadow: 0 6px 24px rgba(168, 85, 247, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top" aria-label="Back to top">↑</button>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header fade-in">
+            <div class="logo-icon">🕶️</div>
+            <h1>Dark Web Educational Guide</h1>
+            <p class="subtitle">Surface Web • Deep Web • Dark Web — Explained for Educational Purposes</p>
+            <span class="lang-badge">🇧🇩 বাংলা & English | শিক্ষামূলক উদ্দেশ্যে</span>
+        </header>
+
+        <!-- ⚠️ CRITICAL WARNING -->
+        <div class="warning-banner fade-in">
+            <span class="warning-icon">⚠️</span>
+            <div class="warning-text">
+                <h3>🚨 IMPORTANT DISCLAIMER — পढ़ুন অবশ্যই</h3>
+                <p>
+                    This guide is for <strong>educational purposes only</strong>.
+                    এই গাইড শুধুমাত্র <strong>শিক্ষামূলক উদ্দেশ্যে</strong> তৈরি করা হয়েছে।
+                    Accessing the Dark Web carries significant legal and security risks. Many activities on the Dark Web are
+                    illegal and monitored by law enforcement agencies worldwide. <strong>We do NOT encourage or endorse any illegal activity.</strong>
+                    Always abide by your local laws. Stay safe, stay legal.
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 1: The Three Layers of the Web -->
+        <section class="section fade-in" id="three-layers">
+            <h2><span class="icon">🌐</span> The 3 Layers of the Internet (ইন্টারনেটের ৩টি স্তর)</h2>
+            <p>
+                The internet is often compared to an <strong>iceberg</strong> — what we see daily is just the tip.
+                নিচে সম্পূর্ণ চিত্রটি দেখা যাক:
+            </p>
+
+            <!-- Iceberg Visual -->
+            <div class="iceberg-diagram">
+                <div class="iceberg-layer surface">
+                    🏄 Surface Web (Open Web)
+                    <span class="percent">~4-5% of the Internet | Google, YouTube, Facebook, News Sites</span>
+                </div>
+                <div class="water-line"></div>
+                <div class="iceberg-layer deep">
+                    🤿 Deep Web
+                    <span class="percent">~90-95% | Private Databases, Emails, Banking, Medical Records, Academic Journals</span>
+                </div>
+                <div class="iceberg-layer dark">
+                    🕳️ Dark Web
+                    <span class="percent">&lt;1% | .onion Sites, Anonymous Networks, Tor Hidden Services</span>
+                </div>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Surface Web</th>
+                        <th>Deep Web</th>
+                        <th>Dark Web</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Access</strong></td>
+                        <td>Normal browsers (Chrome, Firefox, Edge)</td>
+                        <td>Login credentials required</td>
+                        <td><span class="badge warn">Tor Browser / Special Software</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Indexed by Search Engines?</strong></td>
+                        <td>✅ Yes (Google, Bing, etc.)</td>
+                        <td>❌ No</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Examples</strong></td>
+                        <td>Wikipedia, YouTube, Amazon</td>
+                        <td>Webmail, Online Banking, Private Cloud Storage</td>
+                        <td>.onion sites, SecureDrop, Tor hidden services</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>Risk Level</strong></td>
+                        <td><span class="badge info">Low</span></td>
+                        <td><span class="badge info">Low-Medium</span></td>
+                        <td><span class="badge warn">⚠️ HIGH — Caution Required</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Section 2: What is Dark Web? -->
+        <section class="section fade-in" id="what-is-dark-web">
+            <h2><span class="icon">🕳️</span> Dark Web কী? (What is the Dark Web?)</h2>
+            <p>
+                The <strong>Dark Web</strong> is a small, intentionally hidden portion of the Deep Web that requires special software
+                (like <strong>Tor Browser</strong>) to access. এটি ইন্টারনেটের একটি গোপন অংশ যা বিশেষ সফটওয়্যার (যেমন Tor Browser)
+                ব্যবহার করে অ্যাক্সেস করতে হয়।
+            </p>
+            <p>
+                Dark Web-এর সাইটগুলো <strong>.onion</strong> ডোমেইন ব্যবহার করে এবং এগুলোকে ট্র্যাক করা বা ইন্ডেক্স করা অত্যন্ত কঠিন।
+                The Dark Web itself is <strong>not illegal</strong> — it's a tool. But it can be misused. Many legitimate uses exist:
+            </p>
+            <ul>
+                <li>🔒 <strong>Anonymous Communication:</strong> Journalists, whistleblowers & activists use it to communicate safely.</li>
+                <li>📰 <strong>SecureDrop:</strong> Major news organizations (The Guardian, NYT, BBC) operate .onion sites for secure tip submission.</li>
+                <li>🔐 <strong>Privacy Research:</strong> Cybersecurity professionals study it for research and defense purposes.</li>
+                <li>🌍 <strong>Circumventing Censorship:</strong> People in repressive regimes use it to access uncensored information.</li>
+            </ul>
+            <div style="margin-top:12px;">
+                <span class="badge edu">🎓 Educational Use</span>
+                <span class="badge warn">⚠️ High Risk</span>
+                <span class="badge info">🔐 Requires Tor</span>
+            </div>
+        </section>
+
+        <!-- Section 3: How to Access Dark Web (Educational Only) -->
+        <section class="section fade-in" id="how-to-access">
+            <h2><span class="icon">🔑</span> How to Access the Dark Web (শিক্ষামূলকভাবে কিভাবে অ্যাক্সেস করবেন)</h2>
+            <p>
+                নিচের ধাপগুলো শুধুমাত্র <strong>শিক্ষামূলক গবেষণা</strong> এবং <strong>সাইবার নিরাপত্তা শিক্ষা</strong>-র জন্য।
+                Follow these steps <strong>only if you have a legitimate educational reason</strong>:
+            </p>
+
+            <h3>📋 Step-by-Step Guide (ধাপে ধাপে গাইড)</h3>
+            <ol class="step-list">
+                <li>
+                    <strong>Download Tor Browser</strong> — Visit the <em>official</em> website:
+                    <span class="code-block" style="display:inline-block;padding:6px 12px;margin:0;">https://www.torproject.org/download/</span>
+                    <br>Never download Tor from unofficial sources. সর্বদা অফিশিয়াল সাইট থেকে ডাউনলোড করুন।
+                </li>
+                <li>
+                    <strong>Install & Launch Tor Browser</strong> — Install like any normal browser. It's based on Firefox but routes traffic through the
+                    <strong>Tor Network</strong> (multiple encrypted layers).
+                </li>
+                <li>
+                    <strong>Connect to the Tor Network</strong> — Upon launching, click <em>"Connect"</em>. Your traffic will be routed through 3 random nodes:
+                    <span class="code-block">
+                        Your Device → <span class="highlight">Guard Node</span> → <span class="highlight">Middle Node</span> → <span class="highlight">Exit Node</span> → Destination
+                    </span>
+                </li>
+                <li>
+                    <strong>Visit .onion Sites</strong> — Dark Web sites use the <span class="domain">.onion</span> TLD. These are not accessible via normal browsers.
+                    Example (educational resource):
+                    <span class="code-block">https://www.nytimesn7cgmftshazwhj36y2dvx7r7ysx3bk2ovtq2f6ydk5z3xaqd.onion/ <span class="comment">← NYT SecureDrop (Legitimate)</span></span>
+                </li>
+                <li>
+                    <strong>Use Trusted Directories</strong> — Legitimate .onion directories like <strong>The Hidden Wiki</strong> (verify URLs carefully) list educational and privacy-focused resources. Avoid any link promising illegal content.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Section 4: How Tor Works -->
+        <section class="section fade-in" id="how-tor-works">
+            <h2><span class="icon">🧅</span> Tor Browser & The Onion Routing (টর ব্রাউজার কিভাবে কাজ করে)</h2>
+            <p>
+                <strong>Tor (The Onion Router)</strong> is a free, open-source software that enables anonymous communication.
+                এটি <strong>Onion Routing</strong> নামক প্রযুক্তি ব্যবহার করে, যেখানে ডেটা একাধিক স্তরে (layers) এনক্রিপ্ট করা হয় —
+                অনেকটা পেঁয়াজের (onion) খোসার মতো।
+            </p>
+            <div class="code-block">
+                <span class="comment">// How Tor Onion Routing Works:</span>
+                <br>1️⃣ Your data is encrypted <span class="highlight">3 times</span> (like onion layers 🧅)
+                <br>2️⃣ Guard Node peels <span class="highlight">layer 1</span> — knows who you are, but NOT the final destination
+                <br>3️⃣ Middle Node peels <span class="highlight">layer 2</span> — knows neither who you are NOR the destination
+                <br>4️⃣ Exit Node peels <span class="highlight">layer 3</span> — knows the destination, but NOT who you are
+                <br>✅ <span class="domain">Result: No single node knows both your identity AND what you're accessing!</span>
+            </div>
+            <p>
+                <strong>Important Note:</strong> Tor anonymizes your traffic, but it does <strong>NOT</strong> make you invisible.
+                Exit nodes can potentially see unencrypted traffic. Always use <strong>HTTPS</strong> .onion sites when possible.
+                টর আপনাকে অ্যানোনিমাস করে কিন্তু সম্পূর্ণ অদৃশ্য করে না। সর্বদা সতর্ক থাকুন।
+            </p>
+        </section>
+
+        <!-- Section 5: Risks & Safety -->
+        <section class="section fade-in" id="risks">
+            <h2><span class="icon">🛡️</span> Risks, Safety Tips & Legal Warning (ঝুঁকি ও সতর্কতা)</h2>
+            <div class="warning-banner" style="margin-bottom:16px;">
+                <span class="warning-icon">🚫</span>
+                <div class="warning-text">
+                    <h3>Critical Safety Rules (গুরুত্বপূর্ণ নিরাপত্তা নিয়ম)</h3>
+                </div>
+            </div>
+            <ul>
+                <li>🚫 <strong>Never share personal information</strong> — নাম, ঠিকানা, ইমেইল, ফোন নম্বর কখনোই শেয়ার করবেন না।</li>
+                <li>🚫 <strong>Never download files</strong> — Malware and ransomware are rampant. ডার্ক ওয়েব থেকে কখনো ফাইল ডাউনলোড করবেন না।</li>
+                <li>🚫 <strong>Never make purchases</strong> — Many "marketplaces" are scams or honeypots run by law enforcement.</li>
+                <li>🚫 <strong>Never click suspicious links</strong> — Avoid any link promising illegal content, drugs, weapons, or hacking services.</li>
+                <li>🛡️ <strong>Use a VPN + Tor</strong> — For additional privacy (though this is debated; research thoroughly).</li>
+                <li>🛡️ <strong>Disable JavaScript</strong> — Tor Browser's security slider should be set to "Safest" mode.</li>
+                <li>🛡️ <strong>Use a dedicated device or VM</strong> — Consider using Tails OS or a virtual machine for isolation.</li>
+                <li>⚖️ <strong>Know your local laws</strong> — In some countries, merely using Tor can draw unwanted attention. নিজের দেশের আইন জেনে নিন।</li>
+            </ul>
+        </section>
+
+        <!-- Section 6: Legitimate .onion Examples -->
+        <section class="section fade-in" id="legit-onion">
+            <h2><span class="icon">✅</span> Legitimate .onion Sites (বৈধ ডার্ক ওয়েব সাইট)</h2>
+            <p>Several reputable organizations operate .onion mirrors for privacy-conscious users:</p>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Organization</th>
+                        <th>Purpose</th>
+                        <th>.onion Address (Partial)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BBC News</strong></td>
+                        <td>Uncensored news access</td>
+                        <td><code>bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>The New York Times</strong></td>
+                        <td>SecureDrop for whistleblowers</td>
+                        <td><code>nytimesn7cgmftshazwhj36y2dvx7r7ysx3bk2ovtq2f6ydk5z3xaqd.onion</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ProPublica</strong></td>
+                        <td>Investigative journalism</td>
+                        <td><code>p53lf57qovyuvwsc6xnrppyply3vtqm7l6pcobkmyqsiofyeznfu5uqd.onion</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>DuckDuckGo</strong></td>
+                        <td>Private search engine</td>
+                        <td><code>duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tor Project</strong></td>
+                        <td>Official Tor site</td>
+                        <td><code>2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion</code></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.85rem;color:var(--text-muted);">
+                ⚠️ Always verify .onion URLs from trusted sources. Phishing sites exist on the Dark Web too.
+                এই লিঙ্কগুলো শুধুমাত্র Tor Browser-এ খুলবে।
+            </p>
+        </section>
+
+        <!-- Section 7: FAQ -->
+        <section class="section fade-in" id="faq">
+            <h2><span class="icon">❓</span> FAQ — প্রায়শই জিজ্ঞাসিত প্রশ্ন</h2>
+            <h3>Q: Is the Dark Web illegal? ডার্ক ওয়েব কি অবৈধ?</h3>
+            <p><strong>A:</strong> No. The Dark Web itself is not illegal — it's a <strong>technology</strong>. However, many illegal activities occur there.
+                Using Tor and accessing .onion sites is legal in most countries. What matters is <strong>what you do</strong>, not where you are.
+                ডার্ক ওয়েব নিজে অবৈধ নয়, কিন্তু সেখানে অনেক অবৈধ কার্যকলাপ হয়। গুরুত্বপূর্ণ হলো আপনি কী করছেন।</p>
+
+            <h3>Q: Can I access .onion sites with Chrome or Firefox?</h3>
+            <p><strong>A:</strong> No. .onion is a special TLD that only works through the <strong>Tor Network</strong>. You must use Tor Browser.
+                সাধারণ ব্রাউজারে .onion সাইট খোলা যাবে না। অবশ্যই Tor Browser ব্যবহার করতে হবে।</p>
+
+            <h3>Q: Is Tor 100% anonymous?</h3>
+            <p><strong>A:</strong> No system is 100% anonymous. Tor provides strong anonymity but has limitations. Exit nodes can see unencrypted traffic.
+                Law enforcement can use advanced correlation attacks. Always use HTTPS and follow best practices.</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer fade-in">
+            <p>📚 This guide is created strictly for <strong>educational and awareness purposes</strong>.</p>
+            <p>🚫 We do NOT promote, encourage, or endorse any illegal activity on the Dark Web.</p>
+            <p style="margin-top:16px;">
+                <span class="creator">Creator:</span>
+                <span class="creator-name">Developer Tech Master</span>
+            </p>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">
+                © 2026 | Dark Web Educational Guide | All content for informational purposes only.
+            </p>
+            <p style="font-size:0.75rem;color:var(--text-muted);">
+                🌐 Surface Web • 🔒 Deep Web • 🕳️ Dark Web — Know the Difference. Stay Safe. Stay Legal.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 35;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = Math.random() * 18 + 10 + 's';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Fade-in observer
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Add subtle hover effect on iceberg layers
+        const icebergLayers = document.querySelectorAll('.iceberg-layer');
+        icebergLayers.forEach(layer => {
+            layer.addEventListener('mouseenter', () => {
+                layer.style.transform = 'scale(1.04)';
+                layer.style.transition = 'transform 0.25s ease';
+            });
+            layer.addEventListener('mouseleave', () => {
+                layer.style.transform = 'scale(1)';
+            });
+        });
+
+        // Console warning
+        console.log('%c⚠️ Educational Purpose Only %c| %cDeveloper Tech Master',
+            'color:#f59e0b;font-size:1.2em;font-weight:bold;',
+            '',
+            'color:#c084fc;font-weight:bold;');
+        console.log('%cThis guide is for educational awareness. Do not use this information for illegal activities.',
+            'color:#ef4444;');
+        console.log('%c🛡️ Stay Safe. Stay Legal. Stay Curious — Responsibly.',
+            'color:#10b981;font-size:1.1em;');
+    </script>
+</body>
+  </html>
